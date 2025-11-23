@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DomusTech Insight</title>
+<link rel="icon" type="image/x-icon" href="imagen/logo.png">
+
+<!-- Fuentes modernas -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+    :root {
+        --primary: #4361ee;
+        --primary-light: #4895ef;
+        --secondary: #3f37c9;
+        --dark: #1a1a2e;
+        --light: #f8f9fa;
+        --gray: #6c757d;
+        --gray-light: #e9ecef;
+        --success: #4cc9f0;
+        --transition: all 0.3s ease;
+        --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        --shadow-hover: 0 15px 40px rgba(0, 0, 0, 0.12);
+        --border-radius: 12px;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Inter', sans-serif;
+    }
+
+    body {
+        background: var(--light);
+        color: var(--dark);
+        line-height: 1.7;
+        scroll-behavior: smooth;
+        overflow-x: hidden;
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    section {
+        padding: 80px 0;
+    }
+
+    .section-header {
+        text-align: center;
+        margin-bottom: 60px;
+    }
+
+    .section-tag {
+        display: inline-block;
+        background: rgba(67, 97, 238, 0.1);
+        color: var(--primary);
+        font-size: 0.85rem;
+        font-weight: 600;
+        padding: 6px 16px;
+        border-radius: 50px;
+        margin-bottom: 15px;
+        letter-spacing: 0.5px;
+    }
+
+    h1, h2 {
+        font-weight: 700;
+        color: var(--dark);
+        position: relative;
+        margin-bottom: 20px;
+    }
+
+    h1 {
+        font-size: 2.5rem;
+        line-height: 1.2;
+    }
+
+    h2 {
+        font-size: 2rem;
+    }
+
+    .section-header p {
+        max-width: 700px;
+        margin: 0 auto;
+        color: var(--gray);
+        font-size: 1.1rem;
+    }
+
+    .text-content {
+        max-width: 900px;
+        margin: 0 auto 40px;
+        font-size: 1.1rem;
+        color: var(--gray);
+        text-align: center;
+    }
+
+    .video-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 30px;
+        margin: 40px 0;
+    }
+
+    .video-card {
+        background: white;
+        border-radius: var(--border-radius);
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+        position: relative;
+    }
+
+    .video-card:hover {
+        transform: translateY(-8px);
+        box-shadow: var(--shadow-hover);
+    }
+
+    .video-card video {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+        display: block;
+    }
+
+    .video-info {
+        padding: 20px;
+    }
+
+    .video-title {
+        font-weight: 600;
+        font-size: 1.1rem;
+        margin-bottom: 10px;
+        color: var(--dark);
+    }
+
+    .video-desc {
+        font-size: 0.9rem;
+        color: var(--gray);
+    }
+
+    .storyboard-section {
+        background: linear-gradient(135deg, #f5f7ff 0%, #f0f4ff 100%);
+        border-radius: var(--border-radius);
+        padding: 60px 40px;
+        margin: 60px 0;
+        text-align: center;
+        box-shadow: var(--shadow);
+    }
+
+    .storyboard-img {
+        max-width: 100%;
+        max-height: 500px;
+        border-radius: var(--border-radius);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        transition: var(--transition);
+    }
+
+    .storyboard-img:hover {
+        transform: scale(1.02);
+    }
+
+    .quote-section {
+        background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+        color: white;
+        padding: 80px 0;
+        margin: 80px 0;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .quote-section::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,224L48,213.3C96,203,192,181,288,181.3C384,181,480,203,576,202.7C672,203,768,181,864,170.7C960,160,1056,160,1152,170.7C1248,181,1344,203,1392,213.3L1440,224L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+        background-size: cover;
+        background-position: center;
+    }
+
+    .quote-content {
+        position: relative;
+        z-index: 1;
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    .quote-icon {
+        font-size: 3rem;
+        margin-bottom: 20px;
+        opacity: 0.8;
+    }
+
+    .quote-text {
+        font-size: 1.5rem;
+        font-weight: 500;
+        line-height: 1.6;
+        margin-bottom: 20px;
+    }
+
+    .quote-author {
+        font-weight: 600;
+        font-size: 1.1rem;
+    }
+
+    /* Animaciones */
+    @keyframes fadeIn {
+        0% { opacity: 0; transform: translateY(20px); }
+        100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInUp {
+        0% { opacity: 0; transform: translateY(40px); }
+        100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-in {
+        animation: fadeIn 0.8s ease forwards;
+    }
+
+    .fade-in-up {
+        animation: fadeInUp 0.8s ease forwards;
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+        h1 {
+            font-size: 2.2rem;
+        }
+        
+        h2 {
+            font-size: 1.8rem;
+        }
+        
+        .video-grid {
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        section {
+            padding: 60px 0;
+        }
+        
+        h1 {
+            font-size: 2rem;
+        }
+        
+        h2 {
+            font-size: 1.6rem;
+        }
+        
+        .video-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .storyboard-section {
+            padding: 40px 20px;
+        }
+        
+        .quote-text {
+            font-size: 1.3rem;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .container {
+            padding: 0 15px;
+        }
+        
+        h1 {
+            font-size: 1.8rem;
+        }
+        
+        h2 {
+            font-size: 1.4rem;
+        }
+        
+        .text-content {
+            font-size: 1rem;
+        }
+    }
+</style>
+
+</head>
+<body>
+
+<div class="container">
+    <section class="fade-in">
+        <div class="section-header">
+            <span class="section-tag">VIDEO DESTACADO</span>
+            <h1>Anuncio Principal</h1>
+            <p>Descubre nuestra propuesta de valor a través de este video promocional</p>
+        </div>
+        <div class="video-grid">
+            <div class="video-card">
+                <video src="../Audiovisuales/Anuncio.mp4" controls poster=""></video>
+                <div class="video-info">
+                    <div class="video-title">Anuncio DomusTech</div>
+                    <div class="video-desc">Presentamos nuestra visión y solución innovadora</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="fade-in-up">
+        <div class="section-header">
+            <span class="section-tag">CAMPAÑAS</span>
+            <h2>Anuncios Recientes</h2>
+            <p>Nuestras últimas campañas publicitarias y material promocional</p>
+        </div>
+        <div class="video-grid">
+            <div class="video-card">
+                <video src="../Audiovisuales/Anuncio 12_10.mp4" controls poster=""></video>
+                <div class="video-info">
+                    <div class="video-title">Campaña Octubre</div>
+                    <div class="video-desc">Nuestro anuncio más reciente con enfoque en innovación</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="fade-in-up">
+        <div class="text-content">
+            <p>En DomusTech Insight, explicamos desde quiénes somos y cómo trabajamos hasta los diferentes errores que cometimos en nuestros comienzos respecto a nuestra organización.</p>
+        </div>
+    </section>
+
+    <section class="fade-in-up">
+        <div class="section-header">
+            <span class="section-tag">NUESTRA HISTORIA</span>
+            <h2>¿Quiénes Somos?</h2>
+            <p>Conoce los orígenes y valores que definen a nuestra empresa</p>
+        </div>
+        <div class="text-content">
+            <p>En el vídeo a continuación explicamos los comienzos de nuestra empresa de forma breve y resumida.</p>
+        </div>
+        <div class="video-grid">
+            <div class="video-card">
+                <video src="../Audiovisuales/Introduccion.mp4" controls poster=""></video>
+                <div class="video-info">
+                    <div class="video-title">Nuestra Historia</div>
+                    <div class="video-desc">Desde los inicios hasta nuestra visión actual</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="fade-in-up">
+        <div class="section-header">
+            <span class="section-tag">METODOLOGÍA</span>
+            <h2>¿Cómo Trabajamos?</h2>
+            <p>Nuestro enfoque metodológico y proceso de desarrollo</p>
+        </div>
+        <div class="text-content">
+            <p>En esta sección explicamos cómo nos organizamos e incluso problemas que hemos enfrentado durante el desarrollo del proyecto, información útil para nuevos empresarios.</p>
+        </div>
+        <div class="video-grid">
+            <div class="video-card">
+                <video src="../Audiovisuales/Cómo lo Hacemos clip 1.mp4" controls poster=""></video>
+                <div class="video-info">
+                    <div class="video-title">Proceso de Trabajo - Parte 1</div>
+                    <div class="video-desc">Nuestra metodología inicial y enfoque</div>
+                </div>
+            </div>
+            <div class="video-card">
+                <video src="../Audiovisuales/Cómo lo hacemos 2.mp4" controls poster=""></video>
+                <div class="video-info">
+                    <div class="video-title">Proceso de Trabajo - Parte 2</div>
+                    <div class="video-desc">Evolución de nuestras prácticas</div>
+                </div>
+            </div>
+            <div class="video-card">
+                <video src="../Audiovisuales/Cómo lo Hacemos 3.mp4" controls poster=""></video>
+                <div class="video-info">
+                    <div class="video-title">Proceso de Trabajo - Parte 3</div>
+                    <div class="video-desc">Optimización y mejoras continuas</div>
+                </div>
+            </div>
+            <div class="video-card">
+                <video src="../Audiovisuales/Cómo lo hacemos 4.mp4" controls poster=""></video>
+                <div class="video-info">
+                    <div class="video-title">Proceso de Trabajo - Parte 4</div>
+                    <div class="video-desc">Nuestro enfoque actual y resultados</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="fade-in-up">
+        <div class="section-header">
+            <span class="section-tag">APRENDIZAJE</span>
+            <h2>¿Qué No Funciona?</h2>
+            <p>Lecciones aprendidas de nuestros errores</p>
+        </div>
+        <div class="text-content">
+            <p>En el siguiente vídeo explicamos qué no nos ha funcionado y cómo solucionamos el error.</p>
+        </div>
+        <div class="video-grid">
+            <div class="video-card">
+                <video src="../Audiovisuales/Entrevista Grupo 3 Domustech .mp4" controls poster=""></video>
+                <div class="video-info">
+                    <div class="video-title">Lecciones Aprendidas</div>
+                    <div class="video-desc">Errores y soluciones en nuestro camino</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="quote-section fade-in-up">
+        <div class="quote-content">
+            <div class="quote-icon">
+                <i class="fas fa-quote-left"></i>
+            </div>
+            <div class="quote-text">
+                No te preocupes si no sabes cómo empezar. Nosotros tampoco comenzamos sabiendo, fue un aprendizaje continuo, así que inténtalo incluso si los resultados iniciales no son perfectos.
+            </div>
+            <div class="quote-author">- Equipo DomusTech</div>
+        </div>
+    </div>
+
+    <section class="storyboard-section fade-in-up">
+        <div class="section-header">
+            <span class="section-tag">VISUALIZACIÓN</span>
+            <h2>Storyboard</h2>
+            <p>Nuestra planificación visual y conceptualización de proyectos</p>
+        </div>
+        <img src="../Audiovisuales/Storyboard 2.png" alt="Storyboard DomusTech" class="storyboard-img">
+    </section>
+</div>
+
+<script>
+    // Efecto de aparición al hacer scroll
+    document.addEventListener('DOMContentLoaded', function() {
+        const fadeElements = document.querySelectorAll('.fade-in, .fade-in-up');
+        
+        const fadeObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = 1;
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        fadeElements.forEach(element => {
+            element.style.opacity = 0;
+            element.style.transform = 'translateY(20px)';
+            element.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+            fadeObserver.observe(element);
+        });
+    });
+</script>
+
+</body>
+</html>

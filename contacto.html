@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DomusTech - Contacto</title>
+    <link rel="icon" type="image/x-icon" href="imagen/logo.png">
+    <style>
+        /* Variables CSS para consistencia con el sitio principal */
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #1abc9c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --text-color: #333;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        /* Reset y estilos base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #f9f9f9;
+        }
+
+        /* Header y navegación - Coherente con el sitio principal */
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 50px;
+            margin-right: 10px;
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-menu li {
+            margin-left: 1.5rem;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+
+        .nav-menu a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+        }
+
+        /* Hero Section de Contacto */
+        .contact-hero {
+            background: linear-gradient(rgba(44, 62, 80, 0.8), rgba(44, 62, 80, 0.8)), url('imagen/contacto-portada.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+
+        .contact-hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Sección de información de contacto */
+        .contact-info {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background-color: var(--accent-color);
+            margin: 0.5rem auto;
+        }
+
+        .contact-description {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .contact-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .contact-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .contact-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .contact-card p {
+            margin-bottom: 1.5rem;
+            color: #666;
+        }
+
+        .contact-link {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .contact-link:hover {
+            background-color: #16a085;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Formulario de contacto */
+        .contact-form-container {
+            max-width: 800px;
+            margin: 0 auto 4rem;
+            padding: 0 2rem;
+        }
+
+        .contact-form {
+            background-color: white;
+            border-radius: 8px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(26, 188, 156, 0.2);
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: block;
+            width: 100%;
+        }
+
+        .submit-btn:hover {
+            background-color: #16a085;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Footer - Coherente con el sitio principal */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 3rem 2rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-info h2 {
+            margin-bottom: 1rem;
+            color: var(--accent-color);
+        }
+
+        .footer-links h3 {
+            margin-bottom: 1rem;
+            color: var(--light-color);
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-color);
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--primary-color);
+                padding: 1rem 0;
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+
+            .nav-menu li {
+                margin: 0;
+                text-align: center;
+            }
+
+            .nav-menu a {
+                display: block;
+                padding: 1rem;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .contact-hero h1 {
+                font-size: 2rem;
+            }
+
+            .contact-hero p {
+                font-size: 1rem;
+            }
+
+            .contact-form {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header con navegación - Coherente con el sitio principal -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">
+                <img src="imagen/logo.png" alt="DomusTech Logo">
+                <h1>DomusTech</h1>
+            </div>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="producto.html">Productos</a></li>
+                    <li><a href="nosotros.html">Más de nosotros</a></li>
+                    <li><a href="domustech-insight.html">DomusTech Insight</a></li>
+                    <li><a href="contacto.html" style="background-color: rgba(255, 255, 255, 0.2);">Contacto</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section de Contacto -->
+    <section class="contact-hero">
+        <h1>Contacta con DomusTech</h1>
+        <p>Estamos aquí para ayudarte a transformar tu aula en un espacio inteligente y eficiente</p>
+    </section>
+
+    <!-- Sección de información de contacto -->
+    <section class="contact-info">
+        <h2 class="section-title">Formas de Contactarnos</h2>
+        <p class="contact-description">
+            DomusTech es una empresa de domótica que se centra en las aulas educativas para poder tener mejores condiciones al momento de estudiar. 
+            Ofrecemos soluciones innovadoras que mejoran el confort, la seguridad y la eficiencia energética en entornos educativos.
+        </p>
+
+        <div class="contact-methods">
+            <!-- Instagram -->
+            <div class="contact-card">
+                <div class="contact-icon">📷</div>
+                <h3>Síguenos en Instagram</h3>
+                <p>Encuentra contenido sobre lo que hacemos para que te informes de forma cómoda y visual.</p>
+                <a href="https://www.instagram.com/domustech_esp/" class="contact-link" target="_blank">Visitar Instagram</a>
+            </div>
+
+            <!-- Email -->
+            <div class="contact-card">
+                <div class="contact-icon">✉️</div>
+                <h3>Envíanos un Email</h3>
+                <p>Contáctanos por correo electrónico si tienes algún problema o duda para poder solucionarlo.</p>
+                <a href="mailto:domustech.esp@gmail.com" class="contact-link">Enviar Email</a>
+            </div>
+
+            <!-- Soporte Técnico -->
+            <div class="contact-card">
+                <div class="contact-icon">🔧</div>
+                <h3>Soporte Técnico</h3>
+                <p>Nuestro equipo de soporte está disponible para ayudarte con cualquier incidencia técnica.</p>
+                <a href="mailto:soporte@domustech.com" class="contact-link">Contactar Soporte</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Formulario de contacto -->
+    <section class="contact-form-container">
+        <h2 class="section-title">Solicita Información</h2>
+        <form class="contact-form" id="formulario">
+            <div class="form-group">
+                <label for="nombre">Nombre completo</label>
+                <input type="text" id="nombre" class="form-control" placeholder="Escribe tu nombre aquí" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Correo electrónico</label>
+                <input type="email" id="email" class="form-control" placeholder="mail@correo.com" required>
+            </div>
+
+            <div class="form-group">
+                <label for="servicios">Tipo de servicio que te interesa</label>
+                <select id="servicios" class="form-control" required>
+                    <option value="" disabled selected>Selecciona un servicio</option>
+                    <option value="Servicio HTTP">Servicio HTTP</option>
+                    <option value="Iluminación">Iluminación</option>
+                    <option value="Seguridad">Seguridad</option>
+                    <option value="Organización">Organización</option>
+                    <option value="Diseño Web">Diseño Web</option>
+                    <option value="Temperatura">Temperatura</option>
+                    <option value="CO2">CO2 (Dióxido de carbono)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="comentario">Comentarios adicionales</label>
+                <textarea id="comentario" class="form-control" placeholder="Escribe aquí si tienes comentarios respecto a tu solicitud"></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">Enviar Solicitud</button>
+        </form>
+    </section>
+
+    <!-- Footer - Coherente con el sitio principal -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-info">
+                <h2>DomusTech</h2>
+                <p>Líderes en soluciones de domótica para entornos educativos. Transformamos aulas tradicionales en espacios inteligentes y eficientes.</p>
+            </div>
+            
+            <div class="footer-links">
+                <h3>Enlaces Rápidos</h3>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="producto.html">Productos</a></li>
+                    <li><a href="nosotros.html">Sobre Nosotros</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h3>Recursos</h3>
+                <ul>
+                    <li><a href="https://www.construccionbizkaia.com/" target="_blank">Descubre Más</a></li>
+                    <li><a href="https://elearning14.hezkuntza.net/014945/login/index.php" target="_blank">Plataforma Educativa</a></li>
+                    <li><a href="https://drive.google.com/drive/u/0/home" target="_blank">Drive</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2023 DomusTech. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript para funcionalidades -->
+    <script>
+        // Menú hamburguesa para móviles
+        document.querySelector('.hamburger').addEventListener('click', function() {
+            document.querySelector('.nav-menu').classList.toggle('active');
+        });
+
+        // Código del formulario (se puede reemplazar por el archivo JS externo)
+        const formulario = document.getElementById("formulario");
+        
+        if (formulario) {
+            formulario.addEventListener("submit", function(event) {
+                event.preventDefault(); // Evita que se envíe directamente
+                
+                const nombre = document.getElementById("nombre").value.trim();
+                const email = document.getElementById("email").value.trim();
+                const servicios = document.getElementById("servicios").value;
+                
+                // Validaciones
+                let errores = [];
+                
+                if (nombre === "") {
+                    errores.push("Por favor, introduce tu nombre");
+                    document.getElementById("nombre").style.borderColor = "#e74c3c";
+                } else {
+                    document.getElementById("nombre").style.borderColor = "#1abc9c";
+                }
+                
+                if (!email.includes("@") || !email.includes(".")) {
+                    errores.push("Introduce un email válido");
+                    document.getElementById("email").style.borderColor = "#e74c3c";
+                } else {
+                    document.getElementById("email").style.borderColor = "#1abc9c";
+                }
+                
+                if (servicios === "") {
+                    errores.push("Selecciona un servicio de interés");
+                    document.getElementById("servicios").style.borderColor = "#e74c3c";
+                } else {
+                    document.getElementById("servicios").style.borderColor = "#1abc9c";
+                }
+                
+                if (errores.length > 0) {
+                    alert("Por favor, corrige los siguientes errores:\n\n" + errores.join("\n"));
+                    return;
+                }
+                
+                // Si todo está bien
+                alert("Formulario enviado correctamente ✅\nNos pondremos en contacto contigo pronto.");
+                formulario.reset();
+                
+                // Restablecer bordes
+                document.getElementById("nombre").style.borderColor = "#ddd";
+                document.getElementById("email").style.borderColor = "#ddd";
+                document.getElementById("servicios").style.borderColor = "#ddd";
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="DomusTech - Soluciones de domótica moderna para aulas educativas. Automatización, eficiencia energética y confort.">
+    <title>DomusTech - Domótica Moderna para Aulas Educativas</title>
+    <link rel="icon" type="image/x-icon" href="imagen/logo.png">
+    <link rel="stylesheet" href="estilos.css">
+    <script src="domustech-app.js" defer></script>
+</head>
+<body>
+    <!-- Header con navegación -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">
+                <img src="imagen/logo.png" alt="DomusTech Logo">
+                <h1>DomusTech</h1>
+            </div>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="web.html">Inicio</a></li>
+                    <li><a href="producto.html">Productos</a></li>
+                    <li><a href="nosotros.html">Más de nosotros</a></li>
+                    <li><a href="domustech-insight.html">DomusTech Insight</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Sección Hero -->
+    <section class="hero">
+        <h2>Soluciones Tecnológicas para tu Aula</h2>
+        <p>DomusTech te ofrece las mejores soluciones de domótica y tecnología para hacer tu clase un lugar más adecuado para el estudio.</p>
+        <a href="contacto.html" class="cta-button">Solicitar Información</a>
+    </section>
+
+    <!-- Sección Servicios -->
+    <section class="servicios">
+        <h2 class="section-title">Nuestros Servicios</h2>
+        <div class="servicios-grid">
+            <!-- Servicio 1 -->
+            <div class="servicio-card">
+                <img src="imagen/confort-domotica.jpg" alt="Automatización del Centro" class="servicio-img">
+                <div class="servicio-content">
+                    <h3>Automatización del Centro</h3>
+                    <p>Controla el CO2 en el ambiente y la iluminación en el aula de forma automática para un entorno óptimo de aprendizaje.</p>
+                </div>
+            </div>
+            
+            <!-- Servicio 2 -->
+            <div class="servicio-card">
+                <img src="imagen/seguridad-domotica.jpg" alt="Mejoras para la Salud" class="servicio-img">
+                <div class="servicio-content">
+                    <h3>Mejoras para la Salud</h3>
+                    <p>Condiciones más saludables gracias a sistemas de ventilación inteligente que mejoran la calidad del aire en el aula.</p>
+                </div>
+            </div>
+            
+            <!-- Servicio 3 -->
+            <div class="servicio-card">
+                <img src="imagen/iluminacion-domotica.jpg" alt="Eficiencia Energética" class="servicio-img">
+                <div class="servicio-content">
+                    <h3>Eficiencia Energética</h3>
+                    <p>Tecnología avanzada que reduce el consumo energético sin comprometer el confort y la funcionalidad del aula.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-info">
+                <h2>DomusTech</h2>
+                <p>Líderes en soluciones de domótica para entornos educativos. Transformamos aulas tradicionales en espacios inteligentes y eficientes.</p>
+            </div>
+            
+            <div class="footer-links">
+                <h3>Enlaces Rápidos</h3>
+                <ul>
+                    <li><a href="web.html">Inicio</a></li>
+                    <li><a href="producto.html">Productos</a></li>
+                    <li><a href="nosotros.html">Más de nosotros</a></li>
+                    <li><a href="domustech-insight.html">DomusTech Insight</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h3>Recursos</h3>
+                <ul>
+                    <li><a href="https://www.construccionbizkaia.com/">Descubre Más</a></li>
+                    <li><a href="https://elearning14.hezkuntza.net/014945/login/index.php">Plataforma Educativa</a></li>
+                    <li><a href="https://drive.google.com/drive/u/0/home">Drive</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2023 DomusTech. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Menú hamburguesa para móviles
+        document.querySelector('.hamburger').addEventListener('click', function() {
+            document.querySelector('.nav-menu').classList.toggle('active');
+        });
+    </script>
+</body>
+</html>
